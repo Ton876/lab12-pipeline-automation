@@ -6,6 +6,11 @@ models:
     columns:
       - name: customer_id
         tests: [unique, not_null]
+      - name: region
+        tests:
+          - accepted_values:       # region must be cleaned to one of these
+              arguments:
+                values: ['Jawa', 'Sumatera', 'Kalimantan', 'Sulawesi', 'Papua']
 
   - name: dim_product
     columns:
